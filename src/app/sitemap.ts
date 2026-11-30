@@ -1,13 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllArticles } from "@/lib/content/news";
-import { absoluteUrl } from "@/lib/utils";
-
-/** Match the canonical link Next renders when trailingSlash is false. */
-function canonicalUrl(path: string) {
-  const url = absoluteUrl(path);
-  if (path === "/") return url.replace(/\/$/, "");
-  return url;
-}
+import { canonicalUrl } from "@/lib/utils";
 
 const staticRoutes: Array<{
   path: string;

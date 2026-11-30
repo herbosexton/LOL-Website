@@ -8,6 +8,7 @@ import { ScrollAtmosphere } from "@/components/motion/ScrollAtmosphere";
 import { siteConfig } from "@/config/site";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { localBusinessJsonLd } from "@/lib/seo";
+import { canonicalUrl } from "@/lib/utils";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -25,7 +26,7 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
+  metadataBase: new URL(canonicalUrl("/")),
   title: {
     default: siteConfig.name,
     template: `%s | ${siteConfig.name}`,

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { groupStoreHours, openingHoursText } from "@/lib/hours";
 import { imageAlt } from "@/lib/image-alts";
-import { absoluteUrl } from "@/lib/utils";
+import { absoluteUrl, canonicalUrl } from "@/lib/utils";
 
 const shareImage = "/images/og-default.png";
 
@@ -27,7 +27,7 @@ export function createMetadata({
   publishedTime?: string;
   authors?: string[];
 }): Metadata {
-  const url = absoluteUrl(path);
+  const url = canonicalUrl(path);
   // Child routes stay bare so the root layout template appends the site name once.
   // The root page is the same segment as that layout, so its title has to be absolute.
   const pageTitle = title;
