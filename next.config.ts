@@ -3,9 +3,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Standard Node.js server deployment (SiteGround). Do not use static export.
   // Apache .htaccess is not on the request path: SiteGround runs `next start`.
-  // Legacy URL handling lives in src/proxy.ts (308 and 410). Skipping the
-  // built-in trailing-slash redirect lets that file answer the exact indexed
-  // URL in one response. Proxy still 308s normal trailing slashes to the
+  // Host and legacy URL handling lives in src/proxy.ts (301, 308, and 410).
+  // redirects() in this file runs before the proxy, so a www rule here plus
+  // a legacy path rule there would be two hops. Skipping the built-in
+  // trailing-slash redirect lets the proxy answer the exact indexed URL in
+  // one response. The proxy still 308s a live page's trailing slash to the
   // canonical path.
   skipTrailingSlashRedirect: true,
   poweredByHeader: false,
